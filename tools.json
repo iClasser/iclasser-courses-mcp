@@ -1,0 +1,2574 @@
+{
+  "server": {
+    "name": "iclasser-courses",
+    "version": "1.5.0"
+  },
+  "url": "https://app.iclasser.com/api/mcp/courses",
+  "tools": [
+    {
+      "name": "get_guide",
+      "title": "Get guide",
+      "description": "How iClasser lessons are built, the writing rules, and the list of block types. Call once at the start.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get guide",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_block_schema",
+      "title": "Get block schema",
+      "description": "The exact JSON shape (JSON Schema + example + settings) of one or more block types. Call before writing a block type.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "types": {
+            "minItems": 1,
+            "maxItems": 40,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 40
+            }
+          }
+        },
+        "required": [
+          "types"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get block schema",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_courses",
+      "title": "List courses",
+      "description": "Courses you can edit (as author, admin or workspace editor).",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List courses",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_course_form",
+      "title": "Get course form",
+      "description": "Fields of the new-course form and their allowed values: categories, levels, languages, workspaces you can create courses in, header colors. Call before create_course.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get course form",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_course",
+      "title": "Create course",
+      "description": "Create a new draft course (like the \"New course\" form) and return its details. It starts as a private draft with no modules; add them with create_module. Ask the teacher for the subject, language and level if unclear.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "description": {
+            "description": "What students will learn and who it is for. Plain text.",
+            "type": "string",
+            "maxLength": 2000
+          },
+          "defaultLang": {
+            "type": "string",
+            "pattern": "^[a-z]{2,3}-[A-Z]{2}$",
+            "description": "Course language, e.g. \"en-US\" or \"fa-AF\"."
+          },
+          "languages": {
+            "description": "Extra translation languages (needs the multi-language role).",
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z]{2,3}-[A-Z]{2}$"
+            }
+          },
+          "category": {
+            "description": "A category key from get_course_form, or a short custom name.",
+            "type": "string",
+            "maxLength": 40
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ]
+          },
+          "courseType": {
+            "description": "\"standard\" (default) or \"video\" (video lessons only).",
+            "type": "string",
+            "enum": [
+              "standard",
+              "video"
+            ]
+          },
+          "author": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "iconUrl": {
+            "type": "string",
+            "maxLength": 2000,
+            "pattern": "^https:\\/\\/\\S+$"
+          },
+          "thumbnailUrl": {
+            "description": "Banner image URL.",
+            "type": "string",
+            "maxLength": 2000,
+            "pattern": "^https:\\/\\/\\S+$"
+          },
+          "heroColor": {
+            "type": "string",
+            "enum": [
+              "night",
+              "midnight",
+              "indigo",
+              "plum",
+              "forest",
+              "teal",
+              "burgundy"
+            ]
+          },
+          "workspaceId": {
+            "description": "Create it in this workspace (from get_course_form) instead of your own account.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "title",
+          "defaultLang"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Create course",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_course",
+      "title": "Get course",
+      "description": "A course's details (title, description, category, level, images, web address), its modules, its stage (draft, in_review, approved_hidden, live) and what is missing before review.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "courseId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "courseId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get course",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "update_course",
+      "title": "Update course",
+      "description": "Change a course's details. Send only the fields to change. Title and description are written in \"locale\" (default: the course language). Languages and course type are changed in the editor.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "courseId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ]
+          },
+          "author": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "iconUrl": {
+            "type": "string",
+            "maxLength": 2000,
+            "pattern": "^https:\\/\\/\\S+$"
+          },
+          "thumbnailUrl": {
+            "description": "Banner image URL.",
+            "type": "string",
+            "maxLength": 2000,
+            "pattern": "^https:\\/\\/\\S+$"
+          },
+          "heroColor": {
+            "type": "string",
+            "enum": [
+              "night",
+              "midnight",
+              "indigo",
+              "plum",
+              "forest",
+              "teal",
+              "burgundy"
+            ]
+          },
+          "slug": {
+            "description": "Web address: /courses/<slug>.",
+            "type": "string",
+            "maxLength": 80
+          },
+          "locale": {
+            "description": "Language to read/write, e.g. \"en-US\". Defaults to the module's default language.",
+            "type": "string",
+            "pattern": "^[a-z]{2,3}-[A-Z]{2}$"
+          },
+          "expectedVersion": {
+            "description": "The \"version\" from get_course.",
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "courseId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Update course",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_landing_page",
+      "title": "Get landing page",
+      "description": "The course page texts in one language: the author's message and the \"How it works\" steps, plus the header color.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "courseId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "locale": {
+            "description": "Language to read/write, e.g. \"en-US\". Defaults to the module's default language.",
+            "type": "string",
+            "pattern": "^[a-z]{2,3}-[A-Z]{2}$"
+          }
+        },
+        "required": [
+          "courseId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get landing page",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "update_landing_page",
+      "title": "Update landing page",
+      "description": "Change the course page in one language: \"authorMessage\" (a personal note from the author(s), plain text, blank lines between paragraphs) and/or \"howItWorks\" (the full list of steps, replacing the current one) and/or \"introVideo\" (a short trailer shown at the top of the page, same in every language; null removes it). Header color: update_course heroColor. Free preview sections: update_section isPublic.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "courseId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "locale": {
+            "description": "Language to read/write, e.g. \"en-US\". Defaults to the module's default language.",
+            "type": "string",
+            "pattern": "^[a-z]{2,3}-[A-Z]{2}$"
+          },
+          "authorMessage": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "howItWorks": {
+            "maxItems": 12,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "description": "Short step title, e.g. \"Watch short lessons\"."
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 1500,
+                  "description": "Plain text; the first line shows on the card, all of it when opened."
+                },
+                "iconUrl": {
+                  "description": "Small square image; without one the step number shows.",
+                  "type": "string",
+                  "maxLength": 2000,
+                  "pattern": "^https:\\/\\/\\S+$"
+                }
+              },
+              "required": [
+                "title",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "introVideo": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "maxLength": 2000,
+                    "pattern": "^https:\\/\\/\\S+$",
+                    "description": "Uploaded video file URL (upload it first)."
+                  },
+                  "posterUrl": {
+                    "description": "16:9 image shown before it plays.",
+                    "type": "string",
+                    "maxLength": 2000,
+                    "pattern": "^https:\\/\\/\\S+$"
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "courseId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Update landing page",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_image_models",
+      "title": "List image models",
+      "description": "Image models the teacher's own AI keys can use for generate_course_image.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List image models",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "generate_course_image",
+      "title": "Generate course image",
+      "description": "Make a course icon (1024×1024) or banner (1200×630) with AI on the teacher's own image key (same as \"Generate with AI\" in the editor), save it to the course's files and set it on the course (apply: false to only get the URL). Uses the teacher's AI credit: ask first. Alternatively make an image yourself and upload it with upload_media (courseId + purpose).",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "courseId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "icon",
+              "banner"
+            ]
+          },
+          "style": {
+            "description": "Default \"minimalist\".",
+            "type": "string",
+            "enum": [
+              "minimalist",
+              "geometric",
+              "flat",
+              "rounded",
+              "line",
+              "bold",
+              "abstract",
+              "badge",
+              "monogram",
+              "gradient",
+              "isometric",
+              "sketch",
+              "pastel",
+              "corporate",
+              "playful",
+              "tech"
+            ]
+          },
+          "symbol": {
+            "description": "Main symbol; default \"auto\".",
+            "type": "string",
+            "enum": [
+              "auto",
+              "book",
+              "book-bulb",
+              "cap",
+              "pencil",
+              "brain",
+              "owl",
+              "tree",
+              "bulb",
+              "certificate",
+              "steps",
+              "rocket",
+              "shield",
+              "atom",
+              "code",
+              "globe",
+              "compass",
+              "target",
+              "puzzle",
+              "hands",
+              "sunrise"
+            ]
+          },
+          "theme": {
+            "description": "Color theme; default \"auto\".",
+            "type": "string",
+            "enum": [
+              "auto",
+              "abstract-shape",
+              "circle",
+              "pattern",
+              "letter",
+              "nature",
+              "animal",
+              "creative",
+              "health",
+              "business",
+              "finance",
+              "language",
+              "art",
+              "music",
+              "sports",
+              "cooking",
+              "technology"
+            ]
+          },
+          "notes": {
+            "description": "Extra wishes, e.g. \"a green leaf, calm colors\".",
+            "type": "string",
+            "maxLength": 600
+          },
+          "model": {
+            "description": "From list_image_models; default: the first that fits.",
+            "type": "string",
+            "maxLength": 80
+          },
+          "apply": {
+            "description": "Set it as the course icon/banner. Default true.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "courseId",
+          "kind"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Generate course image",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "create_module",
+      "title": "Create module",
+      "description": "Add a new module (lesson) to a course's curriculum, at \"position\" (0-based; default: the end). It starts empty and as a draft (hidden from students) unless published is true. Then fill it with add_section and add_blocks.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "courseId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Lesson title in the course language."
+          },
+          "type": {
+            "description": "\"module\" (default) or \"video\" (a video lesson).",
+            "type": "string",
+            "enum": [
+              "module",
+              "video"
+            ]
+          },
+          "position": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "published": {
+            "description": "Show it to students right away. Default false (draft).",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "courseId",
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Create module",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "set_module_published",
+      "title": "Set module published",
+      "description": "Show a module to students (published: true) or hide it as a draft (false).",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "moduleId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "published": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "moduleId",
+          "published"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Set module published",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "submit_course_for_review",
+      "title": "Submit course for review",
+      "description": "Send a draft course to the iClasser team for review, like \"Send for review\" in the editor. Needs a title and at least one module. Only do this when the teacher asks; the team is notified by email.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "courseId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "courseId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Submit course for review",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "list_modules",
+      "title": "List modules",
+      "description": "The modules (lessons) of a course, in order, with their section and block counts.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "courseId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "courseId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List modules",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_module",
+      "title": "Get module",
+      "description": "A module with its sections and every block (texts included), in one language. Pass \"section\" to read only one section of a long module.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "moduleId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "locale": {
+            "description": "Language to read/write, e.g. \"en-US\". Defaults to the module's default language.",
+            "type": "string",
+            "pattern": "^[a-z]{2,3}-[A-Z]{2}$"
+          },
+          "section": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "moduleId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get module",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "add_blocks",
+      "title": "Add blocks",
+      "description": "Insert one or more blocks into a section, at \"position\" (block index; default: the end). Returns the new blocks as stored and the section outline.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "moduleId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "section": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "position": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "blocks": {
+            "minItems": 1,
+            "maxItems": 60,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "additionalProperties": {},
+              "description": "A block in the shape get_block_schema(type) gives."
+            }
+          },
+          "locale": {
+            "description": "Language to read/write, e.g. \"en-US\". Defaults to the module's default language.",
+            "type": "string",
+            "pattern": "^[a-z]{2,3}-[A-Z]{2}$"
+          },
+          "expectedVersion": {
+            "description": "The \"version\" from your last read or write of this module. The change is refused if the module changed since.",
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "moduleId",
+          "section",
+          "blocks"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Add blocks",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "update_block",
+      "title": "Update block",
+      "description": "Replace one block with a new version of it (same or different type). Send the complete block: fields you leave out are removed.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "moduleId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "section": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "block": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": {},
+            "description": "A block in the shape get_block_schema(type) gives."
+          },
+          "locale": {
+            "description": "Language to read/write, e.g. \"en-US\". Defaults to the module's default language.",
+            "type": "string",
+            "pattern": "^[a-z]{2,3}-[A-Z]{2}$"
+          },
+          "expectedVersion": {
+            "description": "The \"version\" from your last read or write of this module. The change is refused if the module changed since.",
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "moduleId",
+          "section",
+          "index",
+          "block"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Update block",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "delete_blocks",
+      "title": "Delete blocks",
+      "description": "Delete blocks from a section by index. Ask the teacher before deleting content they wrote.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "moduleId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "section": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "indexes": {
+            "minItems": 1,
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "expectedVersion": {
+            "description": "The \"version\" from your last read or write of this module. The change is refused if the module changed since.",
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "moduleId",
+          "section",
+          "indexes"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Delete blocks",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "move_block",
+      "title": "Move block",
+      "description": "Move a block to another position, in the same section or another one. \"toIndex\" is its index after the move.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "moduleId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "section": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "toSection": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "toIndex": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "expectedVersion": {
+            "description": "The \"version\" from your last read or write of this module. The change is refused if the module changed since.",
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "moduleId",
+          "section",
+          "index",
+          "toIndex"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Move block",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "add_section",
+      "title": "Add section",
+      "description": "Add a section (a collapsible part of the lesson) with a title and, optionally, its first blocks. Default position: the end.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "moduleId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "position": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "isPublic": {
+            "type": "boolean"
+          },
+          "blocks": {
+            "maxItems": 60,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "additionalProperties": {},
+              "description": "A block in the shape get_block_schema(type) gives."
+            }
+          },
+          "locale": {
+            "description": "Language to read/write, e.g. \"en-US\". Defaults to the module's default language.",
+            "type": "string",
+            "pattern": "^[a-z]{2,3}-[A-Z]{2}$"
+          },
+          "expectedVersion": {
+            "description": "The \"version\" from your last read or write of this module. The change is refused if the module changed since.",
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "moduleId",
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Add section",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "update_section",
+      "title": "Update section",
+      "description": "Rename a section, or make it public (isPublic: true): a free preview anyone can open from the course page without enrolling. false hides it again.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "moduleId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "section": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "isPublic": {
+            "type": "boolean"
+          },
+          "locale": {
+            "description": "Language to read/write, e.g. \"en-US\". Defaults to the module's default language.",
+            "type": "string",
+            "pattern": "^[a-z]{2,3}-[A-Z]{2}$"
+          },
+          "expectedVersion": {
+            "description": "The \"version\" from your last read or write of this module. The change is refused if the module changed since.",
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "moduleId",
+          "section"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Update section",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "delete_section",
+      "title": "Delete section",
+      "description": "Delete a whole section and all its blocks. Only when the teacher asked for it.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "moduleId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "section": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "expectedVersion": {
+            "description": "The \"version\" from your last read or write of this module. The change is refused if the module changed since.",
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "moduleId",
+          "section"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Delete section",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rename_module",
+      "title": "Rename module",
+      "description": "Change the module (lesson) title in one language.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "moduleId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "locale": {
+            "description": "Language to read/write, e.g. \"en-US\". Defaults to the module's default language.",
+            "type": "string",
+            "pattern": "^[a-z]{2,3}-[A-Z]{2}$"
+          },
+          "expectedVersion": {
+            "description": "The \"version\" from your last read or write of this module. The change is refused if the module changed since.",
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "moduleId",
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Rename module",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_media",
+      "title": "List media",
+      "description": "Images, audio, video and Lottie files already in the teacher's file manager, newest first, with their URLs. Filter by moduleId or courseId (default: files you uploaded), kind and a search query.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "moduleId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "courseId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "image",
+              "audio",
+              "video",
+              "lottie"
+            ]
+          },
+          "query": {
+            "description": "Words in the file name, description or a tag.",
+            "type": "string",
+            "maxLength": 100
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List media",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "upload_media",
+      "title": "Upload media",
+      "description": "Upload a file of up to 3 MB sent as base64 (an image you made, a short audio clip, a Lottie .json) into the module's folder of the teacher's file manager. Returns its https URL for a block. The type is read from the bytes: PNG, JPEG, GIF, WebP, MP3, WAV, OGG, M4A, MP4, WebM, MOV or Lottie JSON.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "moduleId": {
+            "description": "Lesson media: the module the file is for.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "courseId": {
+            "description": "Course icon or banner: the course (with purpose).",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "purpose": {
+            "description": "With courseId: \"course_icon\" (square) or \"course_banner\" (wide, about 16:9). Then set it with update_course.",
+            "type": "string",
+            "enum": [
+              "course_icon",
+              "course_banner"
+            ]
+          },
+          "data": {
+            "type": "string",
+            "minLength": 8,
+            "description": "The file as base64 (a data: URL prefix is allowed)."
+          },
+          "name": {
+            "description": "Short file name for the file manager, e.g. \"Leaf cell diagram\".",
+            "type": "string",
+            "maxLength": 200
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "tags": {
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 40
+            }
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Upload media",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "upload_media_from_url",
+      "title": "Upload media from URL",
+      "description": "Copy a public https file (up to 200 MB) into the module's folder of the teacher's file manager, so the lesson does not depend on the original site. Returns the new https URL.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "moduleId": {
+            "description": "Lesson media: the module the file is for.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "courseId": {
+            "description": "Course icon or banner: the course (with purpose).",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "purpose": {
+            "description": "With courseId: \"course_icon\" (square) or \"course_banner\" (wide, about 16:9). Then set it with update_course.",
+            "type": "string",
+            "enum": [
+              "course_icon",
+              "course_banner"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 2000,
+            "format": "uri"
+          },
+          "name": {
+            "description": "Short file name for the file manager, e.g. \"Leaf cell diagram\".",
+            "type": "string",
+            "maxLength": 200
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "tags": {
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 40
+            }
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Upload media from URL",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "start_upload",
+      "title": "Start upload",
+      "description": "Start uploading a big file (video up to 4 GB, audio, images) from your computer. Returns a signed form and a ready curl command: post the file with it (within 30 minutes), then call finish_upload with the uploadId.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "moduleId": {
+            "description": "Lesson media: the module the file is for.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "courseId": {
+            "description": "Course icon or banner: the course (with purpose).",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "purpose": {
+            "description": "With courseId: \"course_icon\" (square) or \"course_banner\" (wide, about 16:9). Then set it with update_course.",
+            "type": "string",
+            "enum": [
+              "course_icon",
+              "course_banner"
+            ]
+          },
+          "contentType": {
+            "type": "string",
+            "enum": [
+              "image/png",
+              "image/jpeg",
+              "image/gif",
+              "image/webp",
+              "audio/mpeg",
+              "audio/wav",
+              "audio/ogg",
+              "audio/mp4",
+              "video/mp4",
+              "video/webm",
+              "video/quicktime",
+              "application/json"
+            ]
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "Exact file size in bytes."
+          },
+          "name": {
+            "description": "Short file name for the file manager, e.g. \"Leaf cell diagram\".",
+            "type": "string",
+            "maxLength": 200
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "tags": {
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 40
+            }
+          }
+        },
+        "required": [
+          "contentType",
+          "sizeBytes"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Start upload",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "finish_upload",
+      "title": "Finish upload",
+      "description": "Finish an upload started with start_upload, after the file was posted. Checks the file and returns its https URL.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "uploadId": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "uploadId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Finish upload",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_ai_credentials",
+      "title": "List AI credentials",
+      "description": "The teacher's saved AI keys as id, name and provider only (the keys themselves are never shown). Assistants can only run on these. Never ask the teacher to paste a key into the chat: they add keys in the web app (Dashboard → Assistants).",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List AI credentials",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_assistant_options",
+      "title": "Get assistant options",
+      "description": "Providers and models for an assistant's model, voice input and voice output, each with the teacher's keys for it. Only providers with \"available\": true can be used.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get assistant options",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_assistants",
+      "title": "List assistants",
+      "description": "The teacher's own AI assistants with their model, on/off state and how many classes use them.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List assistants",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_assistant",
+      "title": "Get assistant",
+      "description": "One of the teacher's assistants: its instructions (system prompt), what it runs on, and the classes it is added to (with linkIds).",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "assistantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "assistantId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get assistant",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_assistant",
+      "title": "Create assistant",
+      "description": "Make a new AI assistant on one of the teacher's own saved keys (credentialId from list_ai_credentials; it must be for providerId). For voice, set inputMode/outputMode \"voice\" and give input/output steps, each on the teacher's own key. It is not shown to students until added to a class.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "icon": {
+            "description": "An emoji.",
+            "type": "string",
+            "maxLength": 100
+          },
+          "systemPrompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20000
+          },
+          "kind": {
+            "description": "\"chat\" (default): answers questions. \"teacher\": teaches a lesson from a script the teacher approves in the web app.",
+            "type": "string",
+            "enum": [
+              "chat",
+              "teacher"
+            ]
+          },
+          "providerId": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "modelId": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "credentialId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "inputMode": {
+            "type": "string",
+            "enum": [
+              "chat",
+              "voice"
+            ]
+          },
+          "outputMode": {
+            "type": "string",
+            "enum": [
+              "chat",
+              "voice"
+            ]
+          },
+          "input": {
+            "description": "Voice input (speech to text), when inputMode is \"voice\".",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "providerId": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "modelId": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "credentialId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "description": "One of the teacher's own keys for this provider, from list_ai_credentials."
+                  },
+                  "voiceId": {
+                    "description": "Voice output: the voice to speak with.",
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "voiceName": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "providerId",
+                  "modelId",
+                  "credentialId"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "output": {
+            "description": "Voice output (text to speech), when outputMode is \"voice\".",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "providerId": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "modelId": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "credentialId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "description": "One of the teacher's own keys for this provider, from list_ai_credentials."
+                  },
+                  "voiceId": {
+                    "description": "Voice output: the voice to speak with.",
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "voiceName": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "providerId",
+                  "modelId",
+                  "credentialId"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "systemPrompt",
+          "providerId",
+          "modelId",
+          "credentialId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Create assistant",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "update_assistant",
+      "title": "Update assistant",
+      "description": "Change one of the teacher's assistants. Send only the fields to change. Every step it runs on must still use the teacher's own active key. Changes reach students in every class it is in.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "assistantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "icon": {
+            "description": "An emoji.",
+            "type": "string",
+            "maxLength": 100
+          },
+          "systemPrompt": {
+            "description": "Its instructions: who it is, what it helps with, how it answers, what it must not do.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20000
+          },
+          "kind": {
+            "description": "\"chat\" (default): answers questions. \"teacher\": teaches a lesson from a script the teacher approves in the web app.",
+            "type": "string",
+            "enum": [
+              "chat",
+              "teacher"
+            ]
+          },
+          "providerId": {
+            "description": "From get_assistant_options \"brain\".",
+            "type": "string",
+            "maxLength": 100
+          },
+          "modelId": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "credentialId": {
+            "description": "One of the teacher's own keys for providerId, from list_ai_credentials.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "inputMode": {
+            "type": "string",
+            "enum": [
+              "chat",
+              "voice"
+            ]
+          },
+          "outputMode": {
+            "type": "string",
+            "enum": [
+              "chat",
+              "voice"
+            ]
+          },
+          "input": {
+            "description": "Voice input (speech to text), when inputMode is \"voice\".",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "providerId": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "modelId": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "credentialId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "description": "One of the teacher's own keys for this provider, from list_ai_credentials."
+                  },
+                  "voiceId": {
+                    "description": "Voice output: the voice to speak with.",
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "voiceName": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "providerId",
+                  "modelId",
+                  "credentialId"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "output": {
+            "description": "Voice output (text to speech), when outputMode is \"voice\".",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "providerId": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "modelId": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "credentialId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "description": "One of the teacher's own keys for this provider, from list_ai_credentials."
+                  },
+                  "voiceId": {
+                    "description": "Voice output: the voice to speak with.",
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "voiceName": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "providerId",
+                  "modelId",
+                  "credentialId"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "assistantId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Update assistant",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "set_assistant_active",
+      "title": "Set assistant active",
+      "description": "Turn an assistant off (active: false: hidden from students in every class, nothing deleted) or on again.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "assistantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "active": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "assistantId",
+          "active"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Set assistant active",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "delete_assistant",
+      "title": "Delete assistant",
+      "description": "Delete an assistant for good, with its skills and lesson scripts. Refused while it is in any class. Only when the teacher asked; prefer set_assistant_active to turn it off.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "assistantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "confirmName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "The assistant's exact name, as get_assistant shows it."
+          }
+        },
+        "required": [
+          "assistantId",
+          "confirmName"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Delete assistant",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_my_classes",
+      "title": "List my classes",
+      "description": "Classes the teacher owns, teaches or runs, for adding assistants.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List my classes",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_class_lessons",
+      "title": "List class lessons",
+      "description": "A class's courses and their lessons (moduleIds), to choose where an assistant shows.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "classCode": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          }
+        },
+        "required": [
+          "classCode"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List class lessons",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "link_assistant_to_class",
+      "title": "Link assistant to class",
+      "description": "Add one of the teacher's assistants to a class they run. scope: everywhere in the class (default), some of its courses, or only some lessons (moduleIds from list_class_lessons). Students see it right away if the assistant is on.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "assistantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "classCode": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "scope": {
+            "description": "Where students see it: \"all\" the class, some \"courses\" (courseIds) or some lessons, \"modules\" (moduleIds), from list_class_lessons.",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "all",
+                      "courses",
+                      "modules"
+                    ]
+                  },
+                  "courseIds": {
+                    "maxItems": 500,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100
+                    }
+                  },
+                  "moduleIds": {
+                    "maxItems": 500,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100
+                    }
+                  }
+                },
+                "required": [
+                  "mode"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "chatLimit": {
+            "description": "Messages per student per day; 0 = no limit.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "voiceMinuteLimit": {
+            "description": "Voice minutes per student per day; 0 = no limit.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1440
+          },
+          "startDate": {
+            "description": "ISO date it starts showing; null = now.",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "endDate": {
+            "description": "ISO date it stops showing; null = no end.",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "assistantId",
+          "classCode"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Link assistant to class",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "update_assistant_link",
+      "title": "Update assistant link",
+      "description": "Change an assistant's place in a class (linkId from get_assistant): turn it on/off there, its courses or lessons, daily limits or dates. Send only what changes.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "linkId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "active": {
+            "description": "false hides it in this class only.",
+            "type": "boolean"
+          },
+          "scope": {
+            "description": "Where students see it: \"all\" the class, some \"courses\" (courseIds) or some lessons, \"modules\" (moduleIds), from list_class_lessons.",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "all",
+                      "courses",
+                      "modules"
+                    ]
+                  },
+                  "courseIds": {
+                    "maxItems": 500,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100
+                    }
+                  },
+                  "moduleIds": {
+                    "maxItems": 500,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100
+                    }
+                  }
+                },
+                "required": [
+                  "mode"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "chatLimit": {
+            "description": "Messages per student per day; 0 = no limit.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "voiceMinuteLimit": {
+            "description": "Voice minutes per student per day; 0 = no limit.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1440
+          },
+          "startDate": {
+            "description": "ISO date it starts showing; null = now.",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "endDate": {
+            "description": "ISO date it stops showing; null = no end.",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "linkId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Update assistant link",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "unlink_assistant_from_class",
+      "title": "Unlink assistant from class",
+      "description": "Remove an assistant from a class (linkId from get_assistant). The assistant itself stays.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "linkId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "linkId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Unlink assistant from class",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_author_profile",
+      "title": "Get author profile",
+      "description": "The teacher's own public author profile (headline, bio, location, social links) shown on their courses.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get author profile",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "update_author_profile",
+      "title": "Update author profile",
+      "description": "Change the teacher's own public author profile. Send only the fields to change; socialLinks replaces the whole list. Name and picture are changed in the web app. Public: write only what the teacher wants shown.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "headline": {
+            "description": "One line, e.g. \"Biology teacher in Kabul\".",
+            "type": "string",
+            "maxLength": 120
+          },
+          "bio": {
+            "description": "Plain text; blank lines between paragraphs.",
+            "type": "string",
+            "maxLength": 2000
+          },
+          "location": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "socialLinks": {
+            "maxItems": 7,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "LINKEDIN",
+                    "FACEBOOK",
+                    "TIKTOK",
+                    "INSTAGRAM",
+                    "X",
+                    "WEBSITE",
+                    "YOUTUBE"
+                  ]
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500,
+                  "description": "A handle like \"@name\" or an https address."
+                }
+              },
+              "required": [
+                "type",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Update author profile",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "list_programs",
+      "title": "List programs",
+      "description": "Programs (ordered groups of courses) the teacher can edit, and the workspaces they can make programs in.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List programs",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_program",
+      "title": "Get program",
+      "description": "A program's details, its courses in order, and the courses that can be added to it.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "programId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "programId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get program",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_program",
+      "title": "Create program",
+      "description": "Make a new program. It starts hidden and empty: add courses with set_program_courses, details with update_program.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "defaultLang": {
+            "description": "Program language, default \"en-US\".",
+            "type": "string",
+            "pattern": "^[a-z]{2,3}-[A-Z]{2}$"
+          },
+          "workspaceId": {
+            "description": "Make it in this workspace (from list_programs) instead of the personal account.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Create program",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "update_program",
+      "title": "Update program",
+      "description": "Change a program's details. Send only the fields to change. published: true shows it publicly (once it has a public course): only when the teacher asks.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "programId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "description": {
+            "description": "Plain text.",
+            "type": "string",
+            "maxLength": 5000
+          },
+          "defaultLang": {
+            "type": "string",
+            "pattern": "^[a-z]{2,3}-[A-Z]{2}$"
+          },
+          "slug": {
+            "description": "Web address: /programs/<slug>. Empty: made from the title.",
+            "type": "string",
+            "maxLength": 120
+          },
+          "iconUrl": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": ""
+              },
+              {
+                "type": "string",
+                "maxLength": 2000,
+                "pattern": "^https:\\/\\/\\S+$"
+              }
+            ]
+          },
+          "thumbnailUrl": {
+            "description": "Banner image URL.",
+            "anyOf": [
+              {
+                "type": "string",
+                "const": ""
+              },
+              {
+                "type": "string",
+                "maxLength": 2000,
+                "pattern": "^https:\\/\\/\\S+$"
+              }
+            ]
+          },
+          "introVideo": {
+            "description": "Uploaded video shown at the top of the page; null removes it.",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "maxLength": 2000,
+                    "pattern": "^https:\\/\\/\\S+$"
+                  },
+                  "posterUrl": {
+                    "type": "string",
+                    "maxLength": 2000,
+                    "pattern": "^https:\\/\\/\\S+$"
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "published": {
+            "type": "boolean"
+          },
+          "presentedBy": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "author",
+                  "workspace",
+                  "custom",
+                  "none"
+                ]
+              },
+              "name": {
+                "description": "With \"custom\".",
+                "type": "string",
+                "maxLength": 120
+              },
+              "imageUrl": {
+                "type": "string",
+                "maxLength": 2000,
+                "pattern": "^https:\\/\\/\\S+$"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          "expectedVersion": {
+            "description": "The \"version\" from get_program.",
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "programId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Update program",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "set_program_courses",
+      "title": "Set program courses",
+      "description": "Set the program's courses, in order (the full list: courses left out are removed from the program, not deleted). Only courses the teacher can edit can be added. listedIndividually: false hides a course from course listings while this program shows it.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "programId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "courses": {
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "courseId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "listedIndividually": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "courseId"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "expectedVersion": {
+            "description": "The \"version\" from get_program.",
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "programId",
+          "courses"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Set program courses",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "delete_program",
+      "title": "Delete program",
+      "description": "Delete a program (its courses stay). Refused while a class teaches it. Only when the teacher asked.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "programId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "confirmTitle": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "The program's exact title."
+          }
+        },
+        "required": [
+          "programId",
+          "confirmTitle"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Delete program",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

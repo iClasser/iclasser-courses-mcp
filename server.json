@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.iClasser/iclasser-courses-mcp",
+  "title": "iClasser Courses",
+  "description": "Create and edit iClasser courses, lessons, programs and AI assistants.",
+  "version": "1.5.0",
+  "websiteUrl": "https://app.iclasser.com/docs/api/mcp",
+  "repository": {
+    "url": "https://github.com/iClasser/iclasser-courses-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.iclasser.com/api/mcp/courses"
+    }
+  ]
+}
