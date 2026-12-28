@@ -1,6 +1,6 @@
 # iClasser Courses MCP server
 
-Connect an AI app to [iClasser](https://iclasser.com) and ask it to create and edit your courses, lessons, programs and AI assistants.
+Connect an AI app to [iClasser](https://app.iclasser.com) and ask it to create and edit your courses, lessons, programs and AI assistants.
 
 ```
 https://app.iclasser.com/api/mcp/courses
