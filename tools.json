@@ -1,7 +1,7 @@
 {
   "server": {
     "name": "iclasser-courses",
-    "version": "1.5.0"
+    "version": "1.6.0"
   },
   "url": "https://app.iclasser.com/api/mcp/courses",
   "tools": [
@@ -1151,6 +1151,43 @@
       },
       "annotations": {
         "title": "Rename module",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "delete_module",
+      "title": "Delete module",
+      "description": "Delete a whole module (lesson), or a table-of-contents heading, from its course for good: its sections, blocks, whiteboards and student progress. This cannot be undone. Only when the teacher asked to delete this module; prefer set_module_published (published: false) to hide it. Its uploaded files stay in the file manager.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "moduleId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "confirmTitle": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "The module's exact title, as list_modules shows it."
+          },
+          "expectedVersion": {
+            "description": "The \"version\" from your last read or write of this module. The change is refused if the module changed since.",
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "moduleId",
+          "confirmTitle"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Delete module",
         "readOnlyHint": false,
         "destructiveHint": true,
         "openWorldHint": false

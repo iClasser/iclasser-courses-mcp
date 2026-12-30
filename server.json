@@ -3,7 +3,7 @@
   "name": "io.github.iClasser/iclasser-courses-mcp",
   "title": "iClasser Courses",
   "description": "Create and edit iClasser courses, lessons, programs and AI assistants.",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "websiteUrl": "https://app.iclasser.com/docs/api/mcp",
   "repository": {
     "url": "https://github.com/iClasser/iclasser-courses-mcp",

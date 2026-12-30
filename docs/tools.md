@@ -37,6 +37,7 @@ The full input schemas are in [tools.json](../tools.json).
 | [`get_module`](#get_module) | Read-only |
 | [`rename_module`](#rename_module) | Changes or deletes |
 | [`set_module_published`](#set_module_published) | Changes or deletes |
+| [`delete_module`](#delete_module) | Changes or deletes |
 | [`add_section`](#add_section) | Adds |
 | [`update_section`](#update_section) | Changes or deletes |
 | [`delete_section`](#delete_section) | Changes or deletes |
@@ -298,6 +299,18 @@ Show a module to students (published: true) or hide it as a draft (false).
 | --- | --- | --- | --- |
 | `moduleId` | string | Yes |  |
 | `published` | boolean | Yes |  |
+
+### delete_module
+
+Delete a whole module (lesson), or a table-of-contents heading, from its course for good: its sections, blocks, whiteboards and student progress. This cannot be undone. Only when the teacher asked to delete this module; prefer set_module_published (published: false) to hide it. Its uploaded files stay in the file manager.
+
+**Effect:** Changes or deletes
+
+| Input | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `moduleId` | string | Yes |  |
+| `confirmTitle` | string | Yes | The module's exact title, as list_modules shows it. |
+| `expectedVersion` | string |  | The "version" from your last read or write of this module. The change is refused if the module changed since. |
 
 ### add_section
 
